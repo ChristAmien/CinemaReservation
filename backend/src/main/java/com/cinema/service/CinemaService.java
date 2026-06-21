@@ -21,10 +21,17 @@ public class CinemaService {
         Film f1 = new Film(1, "Avengers: Nouvelle Ère", "Action", 140);
         Film f2 = new Film(2, "Le Roi Lion 2", "Animation", 105);
         Film f3 = new Film(3, "Amour à Abidjan", "Comédie", 95);
+        Film f4 = new Film(4, "Spider-Man: Retour à New York", "Action", 130);
+        Film f5 = new Film(5, "Michael Jackson: Légende", "Biopic", 120);
+
         films.add(f1);
         films.add(f2);
         films.add(f3);
-
+        films.add(f4);
+        films.add(f5);
+        
+        seances.add(new Seance(5, f4, "15:30", 5, 8));
+        seances.add(new Seance(6, f5, "19:00", 5, 8));
         seances.add(new Seance(1, f1, "14:00", 5, 8));
         seances.add(new Seance(2, f1, "20:30", 5, 8));
         seances.add(new Seance(3, f2, "16:00", 4, 6));
@@ -38,7 +45,8 @@ public class CinemaService {
     public List<Seance> getSeancesPourFilm(long filmId) {
         List<Seance> result = new ArrayList<>();
         for (Seance s : seances) {
-            if (s.getFilm().getId() == filmId) result.add(s);
+            if (s.getFilm().getId() == filmId)
+                result.add(s);
         }
         return result;
     }
@@ -51,7 +59,8 @@ public class CinemaService {
         return reservations;
     }
 
-    public synchronized Reservation reserver(Seance seance, String client, Categorie categorie, List<Siege> siegesChoisis) {
+    public synchronized Reservation reserver(Seance seance, String client, Categorie categorie,
+            List<Siege> siegesChoisis) {
         for (Siege s : siegesChoisis) {
             if (s.getStatut() == Siege.Statut.RESERVE) {
                 throw new IllegalStateException("Le siège " + s.getLabel() + " est déjà réservé.");
